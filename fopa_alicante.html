@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOPA - Federación de Obras Públicas de Alicante</title>
+    <meta name="description" content="Federación de Obras Públicas y Auxiliares de la Provincia de Alicante. Defendiendo y promoviendo el sector de las infraestructuras.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fopa: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7', // Color principal de acento
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e', // Azul oscuro corporativo
+                            950: '#082f49',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados para animaciones y fondos -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animaciones de entrada al hacer scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Retrasos para elementos en secuencia */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Fondo dinámico de patrón de puntos */
+        .bg-pattern {
+            background-image: radial-gradient(#0ea5e9 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-color: #f8fafc;
+        }
+        
+        /* Efecto de cristal para la barra de navegación */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-fopa-600 selection:text-white">
+
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+                    <svg class="w-6 h-6 text-fopa-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                </div>
+                <span id="nav-brand" class="text-2xl font-bold text-white tracking-tight transition-colors duration-300">FOPA</span>
+            </a>
+
+            <!-- Enlaces de navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#quienes-somos" class="nav-link text-white font-medium hover:text-fopa-300 transition-colors duration-300">Quiénes Somos</a>
+                <a href="#de-donde-venimos" class="nav-link text-white font-medium hover:text-fopa-300 transition-colors duration-300">De Dónde Venimos</a>
+                <a href="#a-donde-vamos" class="nav-link text-white font-medium hover:text-fopa-300 transition-colors duration-300">A Dónde Vamos</a>
+            </nav>
+
+            <!-- Botón de menú móvil -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-slate-100">
+            <div class="flex flex-col py-4 px-6 gap-4">
+                <a href="#quienes-somos" class="text-slate-700 font-semibold hover:text-fopa-600 transition-colors mobile-link">Quiénes Somos</a>
+                <a href="#de-donde-venimos" class="text-slate-700 font-semibold hover:text-fopa-600 transition-colors mobile-link">De Dónde Venimos</a>
+                <a href="#a-donde-vamos" class="text-slate-700 font-semibold hover:text-fopa-600 transition-colors mobile-link">A Dónde Vamos</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Imagen de fondo con capa oscura -->
+        <div class="absolute inset-0 bg-fopa-900/80 z-10 mix-blend-multiply"></div>
+        <img src="https://images.unsplash.com/photo-1541888086425-d81bb192a0bd?q=80&w=2070&auto=format&fit=crop" 
+             alt="Infraestructura y Obras Públicas" 
+             class="absolute inset-0 w-full h-full object-cover z-0"
+             onerror="this.src='https://placehold.co/1920x1080/0c4a6e/ffffff?text=FOPA+Alicante'">
+        
+        <!-- Contenido principal -->
+        <div class="relative z-20 text-center px-4 max-w-5xl mx-auto mt-16">
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-fopa-50 font-medium text-sm tracking-wide fade-in-up">
+                PROVINCIA DE ALICANTE
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight fade-in-up delay-100">
+                Construyendo el <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-fopa-300 to-white">Futuro de nuestro territorio</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-blue-100 mb-10 max-w-3xl mx-auto font-light fade-in-up delay-200">
+                Federación de Obras Públicas y Auxiliares. Representamos y fortalecemos el sector de la obra civil y las infraestructuras.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-up delay-300">
+                <a href="#quienes-somos" class="inline-flex justify-center items-center px-8 py-4 text-base font-semibold text-fopa-900 bg-white rounded-full shadow-lg hover:bg-fopa-50 transition-all duration-300 hover:scale-105">
+                    Conocer FOPA
+                </a>
+            </div>
+        </div>
+
+        <!-- Indicador de Scroll animado -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce hidden md:block">
+            <a href="#quienes-somos" class="text-white/70 hover:text-white transition-colors">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <section id="quienes-somos" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Columna de Texto -->
+                <div class="fade-in-up">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="w-12 h-1 bg-fopa-600 rounded-full"></span>
+                        <h2 class="text-fopa-600 font-bold tracking-wider uppercase text-sm">Nuestra Identidad</h2>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                        Quiénes <span class="text-fopa-600">Somos</span>
+                    </h3>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        Somos la <strong class="text-slate-800">Federación de Obras Públicas y Auxiliares de la Provincia de Alicante (FOPA)</strong>. Una entidad dedicada íntegramente a representar, defender e impulsar los intereses de las empresas que desarrollan infraestructuras, obra civil y servicios auxiliares en nuestra región.
+                    </p>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        Nuestra misión es ser el nexo de unión entre el sector privado y las administraciones públicas, garantizando la transparencia, promoviendo la excelencia técnica y celebrando anualmente los prestigiosos <strong>Premios FOPA</strong> a las mejores obras públicas de la provincia, galardones en los que la sociedad civil también tiene voz.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-fopa-100 flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-fopa-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-slate-700 font-medium">Defensa del tejido empresarial del sector.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-fopa-100 flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-fopa-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-slate-700 font-medium">Fomento de la inversión pública y licitaciones justas.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-fopa-100 flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-fopa-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-slate-700 font-medium">Reconocimiento a la excelencia mediante los Premios FOPA.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna de Tarjetas visuales -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 fade-in-up delay-200">
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-fopa-100 text-fopa-600 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 mb-2">Representación</h4>
+                        <p class="text-slate-600">Voz unificada frente a instituciones y administraciones públicas.</p>
+                    </div>
+                    <div class="bg-fopa-600 p-8 rounded-2xl shadow-lg shadow-fopa-600/30 transform sm:translate-y-8">
+                        <div class="w-14 h-14 bg-white/20 text-white rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-white mb-2">Obra Civil</h4>
+                        <p class="text-fopa-100">Desarrollo de infraestructuras vitales para el progreso de la provincia.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-fopa-100 text-fopa-600 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-800 mb-2">Premios FOPA</h4>
+                        <p class="text-slate-600">Reconocimiento anual a las mejores intervenciones arquitectónicas y civiles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="de-donde-venimos" class="py-24 bg-pattern relative border-y border-slate-200">
+        <div class="container mx-auto px-6 md:px-12">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <span class="w-8 h-1 bg-fopa-600 rounded-full"></span>
+                    <h2 class="text-fopa-600 font-bold tracking-wider uppercase text-sm">Nuestra Historia</h2>
+                    <span class="w-8 h-1 bg-fopa-600 rounded-full"></span>
+                </div>
+                <h3 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    De Dónde <span class="text-fopa-600">Venimos</span>
+                </h3>
+                <p class="text-lg text-slate-600">
+                    La historia de FOPA discurre paralela al crecimiento y la modernización de la provincia de Alicante. Nacimos con una vocación clara: vertebrar el territorio.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 relative overflow-hidden group fade-in-up">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fopa-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+                    <span class="text-6xl font-extrabold text-fopa-100 absolute top-4 right-6 -z-10">01</span>
+                    <h4 class="text-2xl font-bold text-slate-800 mb-4 mt-4">Nuestros Orígenes</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Surgimos ante la necesidad imperante de crear una voz unificada para las empresas constructoras y auxiliares. En una época de grandes cambios, agrupamos el talento y los recursos técnicos de la provincia para afrontar los retos estructurales.
+                    </p>
+                </div>
+                
+                <!-- Tarjeta 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 relative overflow-hidden group fade-in-up delay-100">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fopa-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+                    <span class="text-6xl font-extrabold text-fopa-100 absolute top-4 right-6 -z-10">02</span>
+                    <h4 class="text-2xl font-bold text-slate-800 mb-4 mt-4">Transformación</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Hemos sido testigos y protagonistas directos del desarrollo de las grandes vías de comunicación, obras hídricas, puertos y adecuaciones urbanas que hoy definen la conectividad y economía de la Costa Blanca y las comarcas del interior.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg shadow-slate-200/50 relative overflow-hidden group fade-in-up delay-200">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-fopa-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+                    <span class="text-6xl font-extrabold text-fopa-100 absolute top-4 right-6 -z-10">03</span>
+                    <h4 class="text-2xl font-bold text-slate-800 mb-4 mt-4">Consolidación</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Con el paso de los años, nos hemos consolidado en instituciones clave (como CEV, UEPAL). La creación de nuestros premios anuales ha fortalecido el vínculo entre la sociedad y las obras diseñadas para su bienestar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="a-donde-vamos" class="py-24 bg-fopa-900 relative text-white overflow-hidden">
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-10">
+            <svg class="absolute -top-24 -right-24 w-96 h-96 text-white" fill="currentColor" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg class="absolute bottom-10 -left-20 w-64 h-64 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 100 100">
+                <rect x="10" y="10" width="80" height="80" transform="rotate(45 50 50)"></rect>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Columna visual/lista -->
+                <div class="order-2 lg:order-1 fade-in-up">
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="flex p-6 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 bg-fopa-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Sostenibilidad y Economía Circular</h4>
+                                <p class="text-blue-100 text-sm md:text-base leading-relaxed">Transición hacia procesos constructivos respetuosos con el medio ambiente, reduciendo la huella de carbono y reciclando materiales de obra.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="flex p-6 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 bg-fopa-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Innovación y Digitalización</h4>
+                                <p class="text-blue-100 text-sm md:text-base leading-relaxed">Implantación de metodologías BIM y nuevas tecnologías para crear infraestructuras más inteligentes y eficientes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex p-6 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10 hover:bg-white/20 transition-colors">
+                            <div class="flex-shrink-0 mr-6">
+                                <div class="w-12 h-12 bg-fopa-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Participación Ciudadana</h4>
+                                <p class="text-blue-100 text-sm md:text-base leading-relaxed">Mantener y expandir iniciativas como el Premio Especial del Público, asegurando que las obras respondan al bienestar de la sociedad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de Texto -->
+                <div class="order-1 lg:order-2 fade-in-up delay-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="w-12 h-1 bg-fopa-400 rounded-full"></span>
+                        <h2 class="text-fopa-400 font-bold tracking-wider uppercase text-sm">Nuestro Futuro</h2>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        A Dónde <span class="text-fopa-400">Vamos</span>
+                    </h3>
+                    <p class="text-lg text-blue-100 mb-6 leading-relaxed font-light">
+                        Miramos hacia un horizonte donde la ingeniería civil y la obra pública no solo construyen estructuras, sino que mejoran directamente la calidad de vida de las personas.
+                    </p>
+                    <p class="text-lg text-blue-100 leading-relaxed font-light mb-8">
+                        Nuestro objetivo es liderar el tejido empresarial hacia una modernización total. Las <strong>Smart Cities</strong>, la gestión eficiente de recursos hídricos y la movilidad sostenible en Alicante son el destino hacia el que dirigimos todos nuestros esfuerzos.
+                    </p>
+                    
+                    <a href="#" class="inline-flex items-center gap-2 text-white font-semibold hover:text-fopa-300 transition-colors group">
+                        Asóciate con nosotros 
+                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-fopa-600 rounded-md flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-bold text-white tracking-tight">FOPA</span>
+                    </a>
+                    <p class="text-sm">Federación de Obras Públicas y Auxiliares de la Provincia de Alicante.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Secciones</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#quienes-somos" class="hover:text-white transition-colors">Quiénes Somos</a></li>
+                        <li><a href="#de-donde-venimos" class="hover:text-white transition-colors">De Dónde Venimos</a></li>
+                        <li><a href="#a-donde-vamos" class="hover:text-white transition-colors">A Dónde Vamos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-fopa-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>C/ Italia, nº 23<br>03003, Alicante (España)</span>
+                        </li>
+                        <li class="flex items-center gap-2 mt-2">
+                            <svg class="w-5 h-5 text-fopa-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                            <a href="http://www.fopa.es" target="_blank" class="hover:text-white transition-colors">www.fopa.es</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-sm flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
+                <p>&copy; 2026 FOPA. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Aviso Legal</a>
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de lógicas e interacciones -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Efecto Scroll en Navbar
+            const navbar = document.getElementById('navbar');
+            const navBrand = document.getElementById('nav-brand');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-nav', 'py-3');
+                    navbar.classList.remove('bg-transparent', 'py-4');
+                    
+                    navBrand.classList.add('text-fopa-900');
+                    navBrand.classList.remove('text-white');
+                    
+                    mobileBtn.classList.add('text-fopa-900');
+                    mobileBtn.classList.remove('text-white');
+
+                    navLinks.forEach(link => {
+                        link.classList.add('text-slate-700', 'hover:text-fopa-600');
+                        link.classList.remove('text-white', 'hover:text-fopa-300');
+                    });
+                } else {
+                    navbar.classList.add('bg-transparent', 'py-4');
+                    navbar.classList.remove('glass-nav', 'py-3');
+                    
+                    navBrand.classList.add('text-white');
+                    navBrand.classList.remove('text-fopa-900');
+
+                    mobileBtn.classList.add('text-white');
+                    mobileBtn.classList.remove('text-fopa-900');
+
+                    navLinks.forEach(link => {
+                        link.classList.add('text-white', 'hover:text-fopa-300');
+                        link.classList.remove('text-slate-700', 'hover:text-fopa-600');
+                    });
+                }
+            });
+
+            // 2. Menú Móvil toggle
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-link');
+            
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Cambiar icono de hamburguesa a X
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                } else {
+                    menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                }
+            });
+
+            // Cerrar menú móvil al hacer click en un enlace
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+
+            // 3. Animaciones con Intersection Observer (Fade-in al hacer scroll)
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Solo animar una vez
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
